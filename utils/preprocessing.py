@@ -25,7 +25,6 @@ def load_raw_csv(path: str) -> pd.DataFrame:
 
 
 def clean_data(df: pd.DataFrame) -> pd.DataFrame:
-    """Impute missing values and fix dtypes."""
     df = df.copy()
 
     # Numeric imputation
@@ -73,7 +72,6 @@ def normalize_robust(df: pd.DataFrame, columns: Iterable[str]) -> pd.DataFrame:
 
 
 def build_dataset(path: str, columns: List[str] | None = None) -> pd.DataFrame:
-    """Load CSV, clean it and add three normalization families."""
     columns = columns or NUMERIC_COLUMNS
     df = clean_data(load_raw_csv(path))
     df = normalize_minmax(df, columns)
