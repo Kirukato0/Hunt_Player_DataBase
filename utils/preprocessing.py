@@ -33,16 +33,13 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     df["No_of_Kills"] = df["No_of_Kills"].fillna(0)
     df["No_of_Assists"] = df["No_of_Assists"].fillna(0)
 
-    # Categorical imputation
     for col, value in CATEGORICAL_FILL.items():
         if col in df.columns:
             df[col] = df[col].fillna(value)
 
-    # Ensure numeric dtypes
     for col in NUMERIC_COLUMNS:
         df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0)
 
-    # Binary -> 0/1
     df["Survived_flag"] = df["Survived"].map({"Yes": 1, "No": 0}).fillna(0).astype(int)
     df["Event_flag"] = df["Event"].map({"Yes": 1, "No": 0}).fillna(0).astype(int)
     df["Engaged_flag"] = df["Engaged_with_Enemies"].map({"Yes": 1, "No": 0}).fillna(0).astype(int)
