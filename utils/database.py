@@ -143,7 +143,6 @@ def _dim_id(conn: sqlite3.Connection, table: str, name_col: str, value) -> int:
     pk = table.replace("dim_", "") + "_id"  # month_id, day_id, ...
     row = conn.execute(f"SELECT {pk} FROM {table} WHERE {name_col} = ?;", (value,)).fetchone()
     if row is None:
-        # weapon uses weapon_id (already), time -> time_id, ok
         row = conn.execute(f"SELECT * FROM {table} WHERE {name_col} = ?;", (value,)).fetchone()
         return int(row[0])
     return int(row[0])
@@ -194,7 +193,6 @@ def run_all(conn: sqlite3.Connection) -> Dict[str, pd.DataFrame]:
 
 
 def build_database(db_path: str, df: pd.DataFrame) -> str:
-    """Create (or recreate) the SQLite DB from a dataframe. Returns db_path."""
     if os.path.exists(db_path):
         os.remove(db_path)
     conn = connect(db_path)
