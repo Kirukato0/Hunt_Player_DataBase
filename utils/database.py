@@ -140,9 +140,7 @@ def _dim_id(conn: sqlite3.Connection, table: str, name_col: str, value) -> int:
     value = "Unknown" if (value is None or (isinstance(value, float) and pd.isna(value))) else str(value)
     cur = conn.execute(f"INSERT OR IGNORE INTO {table} ({name_col}) VALUES (?);", (value,))
     conn.commit()
-    # primary key naming: dim_month -> month_id etc. Derive from table name.
     pk = table.replace("dim_", "") + "_id"  # month_id, day_id, ...
-    # handle plural-ish: team, hunter, weapon, time already singular; month/day fine
     row = conn.execute(f"SELECT {pk} FROM {table} WHERE {name_col} = ?;", (value,)).fetchone()
     if row is None:
         # weapon uses weapon_id (already), time -> time_id, ok
@@ -152,7 +150,6 @@ def _dim_id(conn: sqlite3.Connection, table: str, name_col: str, value) -> int:
 
 
 def populate(conn: sqlite3.Connection, df: pd.DataFrame) -> int:
-    """Insert cleaned/normalized dataframe into the star schema. Returns row count."""
     init_db(conn)
     inserted = 0
     for _, r in df.iterrows():
